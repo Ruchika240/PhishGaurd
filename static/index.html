@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishGuard: Reef Defense — Ocean Phishing Game</title>
+  <meta name="description" content="Catch dangerous phish hooks in a live ocean arcade game, inspect suspicious URLs & messages with sonar, and defend the coral reef.">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- Animated Underwater Ocean Backdrop -->
+  <div class="ocean-backdrop" aria-hidden="true">
+    <div class="ocean-rays"></div>
+    <div class="ocean-bubbles">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="ocean-drifter d1"></div>
+    <div class="ocean-drifter d2"></div>
+    <div class="ocean-floor">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="reef-svg">
+        <path class="kelp k1" d="M80,160 C65,120 100,85 82,42 C72,22 92,12 88,2" fill="none" stroke-width="11" stroke-linecap="round"/>
+        <path class="kelp k2" d="M115,160 C130,122 96,95 112,58 C122,36 105,24 110,16" fill="none" stroke-width="8" stroke-linecap="round"/>
+        <path class="kelp k3" d="M1320,160 C1302,118 1340,80 1322,36 C1312,18 1328,8 1324,0" fill="none" stroke-width="11" stroke-linecap="round"/>
+        <path class="kelp k4" d="M1358,160 C1372,126 1340,94 1356,56" fill="none" stroke-width="8" stroke-linecap="round"/>
+        <path class="coral-back" d="M0,120 Q120,86 240,118 T480,112 T720,122 T960,108 T1200,120 T1440,104 L1440,160 L0,160 Z"/>
+        <path class="coral-front" d="M0,136 Q180,112 360,138 T720,130 T1080,140 T1440,126 L1440,160 L0,160 Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand" id="brand-home" role="button" tabindex="0" aria-label="PhishGuard Reef Defense Home">
+        <div class="logo-wrap" aria-hidden="true">
+          <svg viewBox="0 0 44 44" class="logo-svg">
+            <defs>
+              <linearGradient id="oceanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="55%" stop-color="#2dd4bf"/>
+                <stop offset="100%" stop-color="#34d399"/>
+              </linearGradient>
+            </defs>
+            <circle cx="22" cy="22" r="19" fill="rgba(45,212,191,0.12)" stroke="url(#oceanGrad)" stroke-width="2" stroke-dasharray="5 3"/>
+            <path d="M11 22c4-7 12-9 18-4l5-4v16l-5-4c-6 5-14 3-18-4z" fill="url(#oceanGrad)" opacity="0.95"/>
+            <circle cx="17" cy="20.5" r="2" fill="#031826"/>
+            <circle cx="17.6" cy="19.9" r="0.6" fill="#e0f2fe"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">PhishGuard <span class="version-pill">REEF DEFENSE</span></div>
+          <div class="brand-sub">Catch the Fake Phish • Protect the Reef</div>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="xp-pill" id="hud-rank" title="Earn Pearls (XP) by catching phish, scanning links, and acing quizzes">
+          <span class="rank-icon" id="hud-rank-icon">🐚</span>
+          <div class="xp-meta">
+            <div class="xp-top">
+              <span id="hud-rank-name">Tidepool Rookie</span>
+              <span id="hud-xp-text">0 Pearls</span>
+            </div>
+            <div class="xp-bar"><div class="xp-fill" id="hud-xp-fill"></div></div>
+          </div>
+        </div>
+        <div class="stat-chip" title="Total sonar scans completed">
+          <span>📡</span> <strong id="hud-scans">0</strong>
+        </div>
+        <div class="stat-chip" title="Ocean badges unlocked">
+          <span>🏅</span> <strong id="hud-badges">0</strong>
+        </div>
+        <button class="icon-btn" id="btn-sound" title="Toggle underwater sound effects" aria-label="Toggle sound effects">🔊</button>
+        <button class="icon-btn" id="btn-theme" title="Switch Deep Reef / Sunlit Lagoon theme" aria-label="Toggle light/dark theme">☀️</button>
+      </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="nav-tabs" role="tablist" aria-label="PhishGuard Ocean modules">
+      <button class="nav-tab active" data-tab="game" role="tab" aria-selected="true">
+        <span class="tab-ico">🎣</span><span>Reef Arcade</span>
+        <span class="nav-badge">PLAY</span>
+      </button>
+      <button class="nav-tab" data-tab="scanner" role="tab" aria-selected="false">
+        <span class="tab-ico">📡</span><span>Sonar Scan</span>
+      </button>
+      <button class="nav-tab" data-tab="message" role="tab" aria-selected="false">
+        <span class="tab-ico">🍾</span><span>Bottle Mail</span>
+      </button>
+      <button class="nav-tab" data-tab="lab" role="tab" aria-selected="false">
+        <span class="tab-ico">🐙</span><span>Trench Lab</span>
+      </button>
+      <button class="nav-tab" data-tab="quiz" role="tab" aria-selected="false">
+        <span class="tab-ico">💎</span><span>Pearl Quiz</span>
+      </button>
+      <button class="nav-tab" data-tab="playbook" role="tab" aria-selected="false">
+        <span class="tab-ico">🧭</span><span>Dive Log</span>
+      </button>
+    </nav>
+
+    <!-- Dynamic Main View -->
+    <main id="view-root" class="view-root" aria-live="polite"></main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-left">
+        <span class="offline-dot"></span>
+        <span>100% Offline Sonar Engine — links are <strong>never visited, resolved, or fetched</strong>.</span>
+      </div>
+      <div class="footer-right" id="engine-stats">Heuristic reef defense • Calm waters never guarantee a link is safe.</div>
+    </footer>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/static/data.js"></script>
+  <script src="/static/game.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
